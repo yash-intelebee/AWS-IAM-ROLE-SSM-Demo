@@ -1,0 +1,30 @@
+service: iam-ssm-demo
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: eu-north-1
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - ssm:GetParameter
+          Resource:
+            - arn:aws:ssm:eu-north-1:690431557708:parameter/role/ssm/api-key
+
+        - Effect: Allow
+          Action:
+            - logs:CreateLogGroup
+            - logs:CreateLogStream
+            - logs:PutLogEvents
+          Resource: "*"
+
+functions:
+  getParameter:
+    handler: handler.getParameter
+    events:
+      - http:
+          path: test
+          method: get
